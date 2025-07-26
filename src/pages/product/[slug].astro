@@ -1,0 +1,34 @@
+---
+import { getCollection, type CollectionEntry } from "astro:content";
+import Layout from "../../layouts/Layout.astro";
+import ProductGallery from "../../components/ProductGallery.astro";
+import ProductDetails from "../../components/ProductDetails.astro";
+import ProductUnderDetails from "../../components/ProductUnderDetails.astro";
+
+export async function getStaticPaths() {
+    const products = await getCollection("products");
+    return products.map((product: CollectionEntry<"products">) => ({
+        params: { slug: product.slug },
+        props: { product },
+    }));
+}
+
+const { product } = Astro.props as { product: CollectionEntry<"products"> };
+console.log(product);
+---
+
+<!-- UI -->
+<Layout>
+    <div class="container mx-auto px-4 py-8">
+        <div
+            class="TopSection grid grid-cols-1 md:grid-cols-2 gap-12 w-[full] border-b-1 border-accent py-[3rem] "
+        >
+            <ProductGallery />
+            <ProductDetails product={product} />
+        </div>
+
+        <div class="BottomSection border-b-1 border-accent py-[3rem]">
+            <ProductUnderDetails product={product} />
+        </div>
+    </div>
+</Layout>

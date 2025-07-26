@@ -1,0 +1,52 @@
+---
+import { mainMenuItems, getMenuItemsWithActiveState } from "../config/menu";
+import MobileMenu from "./MobileMenu.astro";
+import { Image } from "astro:assets";
+
+const currentPath = Astro.url.pathname;
+const mainMenuWithActive = getMenuItemsWithActiveState(
+    currentPath,
+    mainMenuItems,
+);
+---
+
+<!-- UI -->
+<nav class="bg-white max-w-5xl mx-auto">
+    <div class="px-[2rem] border-b-2 border-accent">
+        <div class="flex justify-between items-center h-[5rem] group ">
+            <a
+                href="/"
+                class="text-[1.5rem] flex gap-[0.5rem] items-center font-bold text-gray-800
+                transition-colors group-hover:text-accent duration-300"
+            >
+                <Image
+                    src="/logo-navbar.png"
+                    alt="CatThai Logo"
+                    class="size-[3.5rem] group-hover:opacity-80 transition-all duration-300"
+                    width={463}
+                    height={463}
+                />
+                <p class="!font-bold ">CatThaiLog</p>
+            </a>
+
+            <!-- Desktop Menu -->
+            <ul class="hidden md:flex space-x-8">
+                {
+                    mainMenuWithActive.map((item) => (
+                        <li>
+                            <a
+                                href={item.href}
+                                class={`nav-link ${item.isActive ? "text-accent font-semibold" : ""}`}
+                            >
+                                {item.label}
+                            </a>
+                        </li>
+                    ))
+                }
+            </ul>
+
+            <!-- Mobile Menu - Interactive Component -->
+            <MobileMenu />
+        </div>
+    </div>
+</nav>

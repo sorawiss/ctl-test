@@ -1,0 +1,40 @@
+---
+import { Image } from "astro:assets";
+import type { CollectionEntry } from "astro:content";
+
+interface Props {
+    product: CollectionEntry<"products">;
+}
+
+const { product } = Astro.props;
+const { Content } = await product.render();
+---
+
+<a
+    href={`/product/${product.slug}`}
+    class="ProductCard group block  transition-all duration-300 w-[20rem] rounded-2xl"
+>
+    <!-- Product Image -->
+    <div class="ImageWrapper relative overflow-hidden size-[20rem]">
+        <Image
+            src="/images/products/mockup1.png"
+            alt={product.data.productName}
+            width={400}
+            height={300}
+            class="w-full h-full object-cover"
+        />
+    </div>
+
+    <!-- Product Info -->
+    <div class="ProductInfo mt-[1rem]">
+        <h2
+            class="text-lg font-semibold text-black mb-2 group-hover:text-accent transition-colors"
+        >
+            {product.data.productName}
+        </h2>
+
+        <div class="prose text-textsecondary ">
+            <Content />
+        </div>
+    </div>
+</a>

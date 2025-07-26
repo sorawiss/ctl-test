@@ -1,0 +1,41 @@
+@import "tailwindcss";
+
+
+@theme {
+    --color-accent : #EC7216;
+    --color-black : #272727;
+    --color-textsecondary : #808080;
+}
+
+
+html {
+    scroll-behavior: smooth;
+    font-size: clamp(12px, 1vw, 18px);
+}
+
+.test {
+    @apply border-2 border-red-500;
+}
+
+
+/* UTILITIES */
+h1 {
+    @apply text-[3rem] font-bold;
+}
+
+h2 {
+    @apply text-[1.25rem] font-[700] ;
+}
+
+p {
+    @apply text-[1rem] font-[400] ;
+}
+
+.nav-link {
+    @apply text-gray-600 hover:text-accent font-medium transition-colors
+}
+
+.our-service-card {
+    @apply flex flex-col items-center justify-center
+}
+

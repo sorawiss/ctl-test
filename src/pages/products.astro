@@ -1,0 +1,16 @@
+---
+import SearchBar from "../components/SearchBar.astro";
+import Layout from "../layouts/Layout.astro";
+import Hero from "../sections/home/Hero.astro";
+---
+
+<Layout>
+    <div class="ProductListPgae">
+        <Hero />
+
+        <div class="ProductListSection flex flex-col justify-center items-center mt-[4rem]  ">
+            <h1>Products</h1>
+            <SearchBar />
+        </div>
+    </div>
+</Layout>

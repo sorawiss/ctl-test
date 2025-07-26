@@ -1,0 +1,29 @@
+---
+import type { CollectionEntry } from "astro:content";
+
+interface Props {
+    product: CollectionEntry<"products">;
+}
+
+const { product } = Astro.props;
+const { Content } = await product.render();
+---
+
+<div class="ProductDetails flex flex-col justify-between">
+    <div class="DescriptionWrapper flex flex-col mt-[3rem] ">
+        <h1 class="text-4xl font-bold mb-4">{product.data.productName}</h1>
+        <div class="text-lg text-textsecondary mb-8 prose ">
+            <Content />
+        </div>
+    </div>
+
+    <div class="py-[1rem] border-t border-b border-textsecondary/20 ">
+        {product.data.certifications.map((certification) => (
+            <span
+                class="bg-gray-200 text-gray-800 text-xs font-semibold mr-2 px-2.5 py-0.5 rounded-full"
+            >
+                {certification}
+            </span>
+        ))}
+    </div>
+</div>

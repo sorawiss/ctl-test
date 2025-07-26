@@ -1,0 +1,84 @@
+---
+import { Image } from "astro:assets";
+
+const images = [
+    { src: "/images/products/mockup1.png", alt: "Mockup 1" },
+    { src: "/images/products/mockup2.png", alt: "Mockup 2" },
+    { src: "/images/products/mockup3.png", alt: "Mockup 3" },
+];
+
+const mainImage = images[0];
+const thumbnailImages = images;
+---
+
+<div class="flex flex-row gap-[0.5rem]">
+    <!-- Thumbnail Images -->
+    <div class="flex flex-col gap-[0.5rem]">
+        {
+            thumbnailImages.map((image, index) => (
+                <button
+                    class="thumbnail-btn rounded-lg border-2 border-transparent 
+                    hover:border-accent focus:border-accent
+                    transition-all duration-200 size-[8rem] 
+                    focus:outline-none"
+                    data-image-src={image.src}
+                    data-image-alt={image.alt}
+                >
+                    <Image
+                        src={image.src}
+                        alt={image.alt}
+                        width={121}
+                        height={133}
+                        class="rounded-md w-full h-full object-cover"
+                    />
+                </button>
+            ))
+        }
+    </div>
+
+    <!-- Main Image -->
+    <div class="flex-1 w-[22rem]">
+        <Image
+            id="main-product-image"
+            src={mainImage.src}
+            alt={mainImage.alt}
+            width={355}
+            height={424}
+            class="rounded-lg object-cover w-full h-full"
+        />
+    </div>
+</div>
+
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+        const thumbnailBtns = document.querySelectorAll(".thumbnail-btn");
+        const mainImage = document.getElementById(
+            "main-product-image",
+        ) as HTMLImageElement;
+
+        thumbnailBtns.forEach((btn) => {
+            btn.addEventListener("click", () => {
+                // Remove active state from all buttons
+                thumbnailBtns.forEach(b => {
+                    b.classList.remove('border-accent');
+                    b.classList.add('border-transparent');
+                });
+                
+                // Add active state to clicked button
+                btn.classList.remove('border-transparent');
+                btn.classList.add('border-accent');
+                
+                if (mainImage) {
+                    mainImage.src = btn.getAttribute("data-image-src")!;
+                    mainImage.alt = btn.getAttribute("data-image-alt")!;
+                }
+            });
+        });
+        
+        // Set first thumbnail as active by default
+        if (thumbnailBtns.length > 0) {
+            thumbnailBtns[0].classList.remove('border-transparent');
+            thumbnailBtns[0].classList.add('border-accent');
+        }
+    });
+</script>

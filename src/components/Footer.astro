@@ -1,0 +1,70 @@
+---
+import { Image } from "astro:assets";
+
+// Footer data - replace with actual content
+const navigationLinks = [
+    {
+        title: "Navigation",
+        links: ["Home", "Our Products", "Our Brands", "Inquiry Form"],
+    },
+    {
+        title: "Products",
+        links: ["For Cooking", "Snacks", "Beverages", "Desserts"],
+    },
+    {
+        title: "Categories",
+        links: ["For Cooking", "Snacks", "Beverages", "Desserts"],
+    },
+];
+
+const corporatePartners = [
+    { name: "Partner 1", logo: "/images/partners/partner1.png" },
+    { name: "Partner 2", logo: "/images/partners/partner2.png" },
+    { name: "Partner 3", logo: "/images/partners/partner3.png" },
+];
+---
+
+<footer class="bg-black text-white w-full">
+    <div class="container mx-auto px-4 py-8 max-w-5xl ">
+        <div class="grid grid-cols-1 lg:grid-cols-5 gap-8">
+            <!-- Brand Identity -->
+            <div class="lg:col-span-2">
+                <div class="flex items-center gap-[0.5rem] mb-[1rem] ">
+                    <!-- Circular Logo -->
+                    <Image
+                        src="/logo-navbar.png"
+                        alt="CatThai Logo"
+                        class="size-[3.5rem]"
+                        width={463}
+                        height={463}
+                    />
+                    <!-- Brand Name -->
+                    <div>
+                        <h2 class="text-2xl font-bold">Cat Thailog</h2>
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- Navigation Links -->
+            {
+                navigationLinks.map((section, index) => (
+                    <div class="">
+                        <ul class="flex flex-col gap-[1.5rem] ">
+                            {section.links.map((link) => (
+                                <li>
+                                    <a
+                                        href="#"
+                                        class="text-gray-300 hover:text-white transition-colors text-[1rem] font-bold "
+                                    >
+                                        {link}
+                                    </a>
+                                </li>
+                            ))}
+                        </ul>
+                    </div>
+                ))
+            }
+        </div>
+    </div>
+</footer>

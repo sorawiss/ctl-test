@@ -1,0 +1,109 @@
+---
+import type { CollectionEntry } from "astro:content";
+
+interface Props {
+    product: CollectionEntry<"products">;
+}
+
+const { product } = Astro.props;
+const { Content } = await product.render();
+---
+
+<section class="UnderDetailSection w-full mt-[2rem] rounded-lg">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        <!-- Product Specifications -->
+        <div>
+            <h3 class="text-xl font-bold text-black mb-6">
+                Product Specifications
+            </h3>
+
+            <div class="space-y-3">
+                <div class="flex flex-col">
+                    <span class="font-bold text-black">Product Name:</span>
+                    <span class="text-textsecondary">{product.data.productName}</span
+                    >
+                </div>
+
+                <div class="flex flex-col">
+                    <span class="font-bold text-black"
+                        >Unique Selling Point (USP):</span
+                    >
+                    <span class="text-textsecondary"
+                        >{product.data.uniqueSellingPoint}</span
+                    >
+                </div>
+
+                <div class="flex flex-col">
+                    <span class="font-bold text-black">Company Name:</span>
+                    <span class="text-textsecondary">{product.data.brand}</span>
+                </div>
+
+                <div class="flex flex-col">
+                    <span class="font-bold text-black">Location:</span>
+                    <span class="text-textsecondary">{product.data.location}</span>
+                </div>
+
+                <div class="flex flex-col">
+                    <span class="font-bold text-black">Price per Unit:</span>
+                    <span class="text-textsecondary"
+                        >{product.data.pricePerUnit} {product.data.unit}</span
+                    >
+                </div>
+
+                <div class="flex flex-col">
+                    <span class="font-bold text-black"
+                        >Minimum Order Quantity (MOQ):</span
+                    >
+                    <span class="text-textsecondary"
+                        >{product.data.minimumOrderQty.toLocaleString()} Quantity</span
+                    >
+                </div>
+
+                {
+                    product.data.awards && product.data.awards.length > 0 && (
+                        <div class="flex flex-col">
+                            <span class="font-bold text-black">Awards:</span>
+                            <span class="text-textsecondary">
+                                {product.data.awards.join(", ")}
+                            </span>
+                        </div>
+                    )
+                }
+
+                {
+                    product.data.certifications &&
+                        product.data.certifications.length > 0 && (
+                            <div class="flex flex-col">
+                                <span class="font-bold text-black">
+                                    Certifications:
+                                </span>
+                                <span class="text-textsecondary">
+                                    ({product.data.certifications.join("/")})
+                                </span>
+                            </div>
+                        )
+                }
+
+                {
+                    product.data.socialMedia && (
+                        <div class="flex flex-col">
+                            <span class="font-bold text-black">
+                                Social Media:
+                            </span>
+                            <span class="text-textsecondary">
+                                {product.data.socialMedia.facebook}
+                            </span>
+                        </div>
+                    )
+                }
+            </div>
+        </div>
+
+        <!-- Product Description -->
+        <div class="flex flex-col">
+            <div class="text-textsecondary prose ">
+                <Content />
+            </div>
+        </div>
+    </div>
+</section>
