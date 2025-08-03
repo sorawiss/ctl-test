@@ -14,16 +14,15 @@ export async function getStaticPaths() {
 }
 
 const { product } = Astro.props as { product: CollectionEntry<"products"> };
-console.log(product);
 ---
 
 <!-- UI -->
 <Layout>
     <div class="container mx-auto px-4 py-8">
         <div
-            class="TopSection grid grid-cols-1 md:grid-cols-2 gap-12 w-[full] border-b-1 border-accent py-[3rem] "
+            class="TopSection grid grid-cols-2 gap-12 w-[full] border-b-1 border-accent py-[3rem] "
         >
-            <ProductGallery />
+            <ProductGallery product={product} />
             <ProductDetails product={product} />
         </div>
 

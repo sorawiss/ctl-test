@@ -1,11 +1,26 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import Hero from "../sections/home/Hero.astro";
+import AboutContent from "../components/AboutContent.astro";
+import InquriyForm from "../sections/InquriyForm.astro";
+
+const aboutContent = [
+    {
+        title: "What is CaTHAllog?",
+        description:
+            "Bring authentic Thai flavor to your kitchen in minutes with our Instant Cooking Basil Sauce—perfect for stir-fries, rice, or noodles. Made with real Thai basil and aromatic herbs, it delivers bold, savory heat without the prep.Bring authentic Thai flavor to your kitchen in minutes with our Instant Cooking Basil Sauce—perfect for stir-fries, rice, or noodles. Made with real Thai basil and aromatic herbs, it delivers bold, savory heat without the prep.Bring authentic Thai flavor to your kitchen in minutes with our Instant Cooking Basil Sauce—perfect for stir-fries, rice, or noodles. Made with real Thai basil and aromatic herbs, it delivers bold, savory heat without the prep.",
+        imageSrc: "/images/hero-background.jpg",
+        imageAlt: "CaTHAllog product showcase",
+        isReverse: true,
+    },
+];
 ---
 
 <Layout>
     <Hero isHomePage={false} />
 
-
-    <h1 class="text-center mt-[4rem] ">About Us</h1>
+    <h1 class="text-center mt-[4rem]">About Us</h1>
+    <AboutContent {...aboutContent[0]} />
+    <AboutContent {...aboutContent[0]} isReverse={false} />
+    <InquriyForm />
 </Layout>

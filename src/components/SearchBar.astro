@@ -2,8 +2,15 @@
 import Search from "../icons/Search.astro";
 ---
 
-
-<div class="SearchBar flex items-center justify-center w-full border-2 border-accent rounded-2xl px-[4rem] ">
-    <input type="text" placeholder="Search" class="SearchBarInput w-full h-[3rem] outline-none  " />
-    <Search />
-</div>
+<form class="SearchBar flex items-center justify-center w-full border-2 border-accent rounded-2xl px-[4rem]">
+    <input
+        type="search"
+        name="q"
+        placeholder="Search for products..."
+        class="SearchBarInput w-full h-[3rem] outline-none"
+        value={Astro.url.searchParams.get("q") || ""}
+    />
+    <button type="submit">
+        <Search />
+    </button>
+</form>

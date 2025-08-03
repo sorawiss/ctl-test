@@ -1,0 +1,41 @@
+---
+// Component props
+export interface Props {
+    title?: string;
+    description?: string;
+    imageSrc?: string;
+    imageAlt?: string;
+    isReverse?: boolean;
+}
+
+const { title, description, imageSrc, imageAlt, isReverse } = Astro.props;
+---
+
+<div class="max-w-6xl mx-auto mt-[6rem] mb-[4rem]  ">
+    <div class={`flex flex-col items-center gap-8 h-[16rem] ${isReverse ? "lg:flex-row-reverse" : "lg:flex-row"}`}>
+        
+        <!-- Image -->
+        <div class="w-full">
+            <div
+                class="relative overflow-hidden rounded-lg  w-[31rem] h-[16rem]"
+            >
+                <img
+                    src={imageSrc}
+                    alt={imageAlt}
+                    class="w-full h-full object-cover"
+                />
+            </div>
+        </div>
+
+        <!-- Content -->
+        <div class="w-full flex flex-col justify-between  h-full ">
+            <h2 class="leading-tight !text-[2rem] ">
+                {title}
+            </h2>
+
+            <p class="!text-[0.9rem] text-black leading-tight">
+                {description}
+            </p>
+        </div>
+    </div>
+</div>

@@ -1,5 +1,4 @@
 ---
-title: "Ros noir"
 productName: "Ros noir"
 uniqueSellingPoint: "Noodles Instant / Asian Seasoning sauce"
 brand: "Topclass Meditech Company"
@@ -10,7 +9,11 @@ unit: "THB / Unit"
 minimumOrderQty: 1000
 certifications: ["FDA", "GMP", "GHPs", "HACCP", "Halal"]
 awards: ["Shark Tank Thailand 2025"]
-image: "/images/ros-noir.jpg"
+image: [
+  "/images/products/ros-noir/1.JPG",
+  "/images/products/ros-noir/2.JPG",
+  "/images/products/ros-noir/3.JPG"
+]
 socialMedia:
   facebook: "https://www.facebook.com/RosNoirOfficial"
 ---

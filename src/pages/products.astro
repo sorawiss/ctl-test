@@ -1,16 +1,65 @@
 ---
-import SearchBar from "../components/SearchBar.astro";
+import { getCollection, type CollectionEntry } from "astro:content";
 import Layout from "../layouts/Layout.astro";
 import Hero from "../sections/home/Hero.astro";
+import SearchBar from "../components/SearchBar.astro";
+import { Image } from "astro:assets";
+
+const query = Astro.url.searchParams.get("q")?.toLowerCase() || null;
+
+const allProducts = await getCollection("products");
+let filteredProducts: CollectionEntry<"products">[] = allProducts;
+if (query) {
+    filteredProducts = allProducts.filter((product) => {
+        const productName = product.data.productName.toLowerCase();
+        const uniqueSellingPoint =
+            product.data.uniqueSellingPoint.toLowerCase();
+        const brand = product.data.brand.toLowerCase();
+
+        return (
+            productName.includes(query) ||
+            uniqueSellingPoint.includes(query) ||
+            brand.includes(query)
+        );
+    });
+}
 ---
 
 <Layout>
-    <div class="ProductListPgae">
+    <section class="ProductListPage">
         <Hero />
 
-        <div class="ProductListSection flex flex-col justify-center items-center mt-[4rem]  ">
+        <div
+            class="ProductListSection flex flex-col gap-[3rem] justify-center items-center mt-[4rem]"
+        >
             <h1>Products</h1>
             <SearchBar />
+
+            <div class="ProductList flex flex-wrap w-full">
+                {
+                    filteredProducts.length > 0 ? (
+                        filteredProducts.map((product) => {
+                            return (
+                                <a href={`/product/${product.slug}`}>
+                                    <Image
+                                        src={product.data.image[0]}
+                                        alt="product"
+                                        width={235}
+                                        height={239}
+                                        class="size-[15rem] object-cover rounded-2xl "
+                                    />
+                                </a>
+                            );
+                        })
+                    ) : (
+                        <div class="col-span-full text-center py-12">
+                            <h2 class="text-2xl font-semibold text-gray-700">
+                                No products found
+                            </h2>
+                        </div>
+                    )
+                }
+            </div>
         </div>
-    </div>
+    </section>
 </Layout>

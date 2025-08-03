@@ -15,7 +15,7 @@ export interface MenuItem {
     },
     {
       label: "Inquiry Form",
-      href: "/contact",
+      href: "/inquiry",
     },
   ];
   

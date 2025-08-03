@@ -4,7 +4,6 @@ import { defineCollection, z } from "astro:content";
 const productCollection = defineCollection({
     type: "content",
     schema: z.object({
-        title: z.string(),
         productName: z.string(),
         uniqueSellingPoint: z.string(),
         brand: z.string(),
@@ -15,7 +14,7 @@ const productCollection = defineCollection({
         minimumOrderQty: z.number(),
         certifications: z.array(z.string()),
         awards: z.array(z.string()).optional(),
-        image: z.string().optional(),
+        image: z.array(z.string()),
         socialMedia: z
             .object({
                 facebook: z.string().url().optional(),
