@@ -1,0 +1,41 @@
+---
+import { clsx } from "clsx";
+import { twMerge } from "tailwind-merge";
+
+interface Props {
+    id: string;
+    name: string;
+    placeholder?: string;
+    required?: boolean;
+    className?: string;
+    rows?: number;
+    value?: string;
+}
+
+const { 
+    id, 
+    name, 
+    placeholder = "", 
+    required = false,
+    className = "",
+    rows = 6,
+    value = ""
+} = Astro.props;
+---
+
+<div class="relative h-[17rem]">
+    <textarea
+        id={id}
+        name={name}
+        rows={rows}
+        value={value}
+        class={twMerge(
+            clsx(
+                "w-full h-full px-4 py-3 border-2 border-accent rounded-2xl resize-none focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent peer",
+                className
+            )
+        )}
+        placeholder={placeholder}
+        required={required}
+    ></textarea>
+</div> 

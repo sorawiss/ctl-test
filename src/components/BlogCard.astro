@@ -1,0 +1,39 @@
+---
+import { Image } from "astro:assets";
+import type { CollectionEntry } from "astro:content";
+
+interface Props {
+    blog: CollectionEntry<"blog">;
+}
+
+const { blog } = Astro.props;
+---
+
+<a
+    href={`/blog/${blog.slug}`}
+    class="BlogCard group block transition-all duration-300 w-[20rem] rounded-2xl"
+>
+    <!-- Blog Image -->
+    <div class="ImageWrapper relative">
+        <Image
+            src={blog.data.image}
+            alt={blog.data.title}
+            width={320}
+            height={230}
+            class="object-contain"
+        />
+    </div>
+
+    <!-- Blog Info -->
+    <div class="BlogInfo mt-[1rem]">
+        <h2
+            class="text-lg font-semibold text-black mb-2 group-hover:text-accent transition-colors"
+        >
+            {blog.data.title}
+        </h2>
+
+        <div class="prose text-textsecondary">
+            {blog.data.description}
+        </div>
+    </div>
+</a>

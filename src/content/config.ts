@@ -25,6 +25,18 @@ const productCollection = defineCollection({
 })
 
 
+// blog collection
+const blogCollection = defineCollection({
+    type: "content",
+    schema: z.object({
+        title: z.string(),
+        description: z.string(),
+        image: z.string(),
+    })
+})
+
+
 export const collections = {
     products: productCollection,
+    blog: blogCollection,
 }

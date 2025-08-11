@@ -1,0 +1,14 @@
+---
+import BlogCard from "../../components/BlogCard.astro";
+import { getCollection } from "astro:content";
+
+const blogs = await getCollection("blog");
+---
+
+<section class="ProductsSection py-16">
+    <div
+        class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 border-b-2 border-accent pb-[3rem]"
+    >
+        {blogs.map((blog) => <BlogCard blog={blog} />)}
+    </div>
+</section>

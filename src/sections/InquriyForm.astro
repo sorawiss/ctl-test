@@ -1,70 +1,22 @@
 ---
-const options = [
-    "I'm a buyer and I would like to know more.",
-    "Something else",
-];
+import FormInput from "../components/FormInput.astro";
+import FormTextarea from "../components/FormTextarea.astro";
 ---
 
+
 <section class="max-w-5xl mx-auto p-6 bg-white rounded-lg">
-    <h1 class=" text-black mb-6 text-center">Inquiry Form</h1>
+    <h1 class="text-black mb-6 text-center">Inquiry Form</h1>
 
     <form class="space-y-6">
-        <!-- Topic Field -->
-        <div class="relative">
-            <select
-                id="topic"
-                name="topic"
-                class="w-full h-[6rem] px-4 py-3 border-2 border-accent rounded-2xl appearance-none bg-white
-                    focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent peer"
-                required
-            >
-                <option value="" disabled selected>{options[0]}</option>
-                {
-                    options.map((option) => (
-                        <option value={option}>{option}</option>
-                    ))
-                }
-            </select>
-            <label
-                for="topic"
-                class="absolute left-4 top-3 text-black transition-all duration-200 pointer-events-none"
-            >
-                Topic
-            </label>
-            <div
-                class="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none"
-            >
-                <svg
-                    class="w-4 h-4 text-gray-400"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                >
-                    <path
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                        stroke-width="2"
-                        d="M19 9l-7 7-7-7"></path>
-                </svg>
-            </div>
-        </div>
+        <!-- Name Field -->
+        <FormInput id="name" name="name" placeholder="Name..." required={true} />
+
+        <!-- Email Field -->
+        <FormInput id="email" name="email" placeholder="Email..." required={true} />
+        
 
         <!-- Message Field -->
-        <div class="relative h-[17rem]  ">
-            <textarea
-                id="message"
-                name="message"
-                rows="6"
-                class="w-full h-full px-4 py-3 border-2 border-accent rounded-2xl resize-none focus:outline-none
-                focus:ring-2 focus:ring-accent focus:border-transparent peer"
-                placeholder="Message..."
-                required></textarea>
-            <label
-                for="message"
-                class="absolute left-4 top-3 text-black transition-all duration-200 pointer-events-none"
-            >
-            </label>
-        </div>
+        <FormTextarea id="message" name="message" placeholder="Message..." required={true} rows={6} />
 
         <!-- Submit Button -->
         <button
