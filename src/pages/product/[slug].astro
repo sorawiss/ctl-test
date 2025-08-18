@@ -18,16 +18,14 @@ const { product } = Astro.props as { product: CollectionEntry<"products"> };
 
 <!-- UI -->
 <Layout>
-    <div class="container mx-auto px-4 py-8">
         <div
-            class="TopSection grid grid-cols-2 gap-12 w-[full] border-b-1 border-accent py-[3rem] "
+            class="TopSection grid grid-cols-1 px-4 sm:px-0 sm:grid-cols-2 gap-12 w-[full] border-b-1 border-accent py-[3rem]   "
         >
             <ProductGallery product={product} />
             <ProductDetails product={product} />
         </div>
 
-        <div class="BottomSection border-b-1 border-accent py-[3rem]">
+        <div class="BottomSection border-b-1 border-accent py-[3rem] px-4 sm:px-0">
             <ProductUnderDetails product={product} />
         </div>
-    </div>
 </Layout>

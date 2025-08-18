@@ -11,15 +11,15 @@ const thumbnailImages = images;
 const title = product.data.productName;
 ---
 
-<div class="flex flex-row gap-[0.5rem]">
+<div class="flex justify-center items-center flex-col-reverse sm:flex-row gap-[0.5rem]">
     <!-- Thumbnail Images -->
-    <div class="flex flex-col justify-between ">
+    <div class="flex flex-row sm:flex-col justify-between max-w-[30rem] sm:max-w-[22rem] h-full  ">
         {
             thumbnailImages.map((image, index) => (
                 <button
                     class="thumbnail-btn rounded-lg border-2 border-transparent 
                     hover:outline-accent focus:outline-accent
-                    transition-all duration-200 size-[8rem]
+                    transition-all duration-200 size-[10rem] sm:size-[8rem]
                     focus:outline-none"
                     data-image-src={image}
                     data-image-alt={image}
@@ -37,7 +37,7 @@ const title = product.data.productName;
     </div>
 
     <!-- Main Image -->
-    <div class=" w-[22rem] h-[26rem] ">
+    <div class=" w-[30rem] h-[34rem] sm:w-[22rem] sm:h-[26rem] ">
         <Image
             id="main-product-image"
             src={mainImage}

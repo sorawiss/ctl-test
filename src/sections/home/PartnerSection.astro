@@ -28,10 +28,15 @@ const partners = [
         logo: "/images/partners/evt.png",
         alt: "EVERYTHAI Partner Logo",
     },
+    {
+        name: "EVERYTHAI",
+        logo: "/images/partners/evt.png",
+        alt: "EVERYTHAI Partner Logo",
+    },
 ];
 ---
 
-<section class="PartnerSection  border-b-2 border-accent pb-[3rem]">
+<section class="PartnerSection border-b-2 border-accent pb-[3rem]">
     <div class="container">
         <!-- Section Header -->
         <div class="text-center mb-12">
@@ -41,9 +46,49 @@ const partners = [
         </div>
 
         <!-- Partners Carousel -->
-        <div class="relative ">
+        <!--  -->
+        <div class="relative">
+            <!-- Arrow Buttons -->
+            <button
+                id="prev-btn"
+                class="absolute left-4 top-1/2 -translate-y-1/2 z-10 bg-white border-2 border-accent rounded-full p-3
+                hover:bg-accent hover:text-white transition-all duration-300 shadow-lg"
+            >
+                <svg
+                    class="w-6 h-6"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                >
+                    <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        d="M15 19l-7-7 7-7"></path>
+                </svg>
+            </button>
+
+            <button
+                id="next-btn"
+                class="absolute right-4 top-1/2 -translate-y-1/2 z-10 bg-white border-2 border-accent
+                rounded-full p-3 hover:bg-accent hover:text-white transition-all duration-300 shadow-lg"
+            >
+                <svg
+                    class="w-6 h-6"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                >
+                    <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        d="M9 5l7 7-7 7"></path>
+                </svg>
+            </button>
+
             <!-- Partners Container -->
-            <div class="overflow-hidden">
+            <div class="overflow-hidden px-16">
                 <div
                     id="partners-container"
                     class="flex gap-8 transition-transform duration-300 ease-in-out"
@@ -71,3 +116,50 @@ const partners = [
         </div>
     </div>
 </section>
+
+<!-- Carousel Script -->
+<script define:vars={{ partners }}>
+    document.addEventListener("DOMContentLoaded", () => {
+        const container = document.getElementById("partners-container");
+        const prevBtn = document.getElementById("prev-btn");
+        const nextBtn = document.getElementById("next-btn");
+
+        if (!container || !prevBtn || !nextBtn) return;
+
+        let currentIndex = 0;
+        const itemWidth = 200;
+        const maxIndex = partners.length - 1;
+
+        function updateCarousel() {
+            if (!container || !prevBtn || !nextBtn) return;
+
+            const translateX = -currentIndex * itemWidth;
+            container.style.transform = `translateX(${translateX}px)`;
+
+            // Update button states
+            prevBtn.disabled = currentIndex === 0;
+            nextBtn.disabled = currentIndex >= maxIndex;
+
+            prevBtn.classList.toggle("opacity-50", currentIndex === 0);
+            nextBtn.classList.toggle("opacity-50", currentIndex >= maxIndex);
+        }
+
+        // Event listeners
+        prevBtn.addEventListener("click", () => {
+            if (currentIndex > 0) {
+                currentIndex--;
+                updateCarousel();
+            }
+        });
+
+        nextBtn.addEventListener("click", () => {
+            if (currentIndex < maxIndex) {
+                currentIndex++;
+                updateCarousel();
+            }
+        });
+
+        // Initialize carousel
+        updateCarousel();
+    });
+</script>
