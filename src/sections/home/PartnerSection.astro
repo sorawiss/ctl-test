@@ -118,13 +118,53 @@ const partners = [
 </section>
 
 <!-- Carousel Script -->
-<script define:vars={{ partners }}>
+<script>
     document.addEventListener("DOMContentLoaded", () => {
-        const container = document.getElementById("partners-container");
-        const prevBtn = document.getElementById("prev-btn");
-        const nextBtn = document.getElementById("next-btn");
+        const container = document.getElementById(
+            "partners-container",
+        ) as HTMLElement | null;
+        const prevBtn = document.getElementById(
+            "prev-btn",
+        ) as HTMLButtonElement | null;
+        const nextBtn = document.getElementById(
+            "next-btn",
+        ) as HTMLButtonElement | null;
 
         if (!container || !prevBtn || !nextBtn) return;
+
+        // Define partners array for the script
+        const partners = [
+            {
+                name: "EVERYTHAI",
+                logo: "/images/partners/evt.png",
+                alt: "EVERYTHAI Partner Logo",
+            },
+            {
+                name: "EVERYTHAI",
+                logo: "/images/partners/evt.png",
+                alt: "EVERYTHAI Partner Logo",
+            },
+            {
+                name: "EVERYTHAI",
+                logo: "/images/partners/evt.png",
+                alt: "EVERYTHAI Partner Logo",
+            },
+            {
+                name: "EVERYTHAI",
+                logo: "/images/partners/evt.png",
+                alt: "EVERYTHAI Partner Logo",
+            },
+            {
+                name: "EVERYTHAI",
+                logo: "/images/partners/evt.png",
+                alt: "EVERYTHAI Partner Logo",
+            },
+            {
+                name: "EVERYTHAI",
+                logo: "/images/partners/evt.png",
+                alt: "EVERYTHAI Partner Logo",
+            },
+        ];
 
         let currentIndex = 0;
         const itemWidth = 200;

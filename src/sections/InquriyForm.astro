@@ -7,7 +7,7 @@ import FormTextarea from "../components/FormTextarea.astro";
 <section class="max-w-5xl mx-auto p-6 bg-white rounded-lg">
     <h1 class="text-black mb-6 text-center">Inquiry Form</h1>
 
-    <form class="space-y-6">
+    <form id="inquiryForm" class="space-y-6">
         <!-- Name Field -->
         <FormInput id="name" name="name" placeholder="Name..." required={true} />
 
@@ -21,9 +21,102 @@ import FormTextarea from "../components/FormTextarea.astro";
         <!-- Submit Button -->
         <button
             type="submit"
-            class="w-full bg-accent text-white py-3 px-6 rounded-lg font-medium hover:bg-accent/80 transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-2"
+            id="submitBtn"
+            class="w-full bg-accent text-white py-3 px-6 rounded-lg font-medium hover:bg-accent/80 
+            transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-2 
+            disabled:opacity-50 disabled:cursor-not-allowed"
         >
-            Submit
+            <span id="submitText">Submit</span>
+            <span id="loadingText" class="hidden">Sending... 🕓</span>
+            <span id="successText" class="hidden">Sent Successfully ✅</span>
+            <span id="errorText" class="hidden">Something went wrong! 🚨</span>
         </button>
+
     </form>
 </section>
+
+
+<!-- Script -->
+<!-- -------------------------------- -->
+<script>
+    import { sendEmail } from '../utils/email';
+
+    document.addEventListener('DOMContentLoaded', () => {
+        const form = document.getElementById('inquiryForm') as HTMLFormElement;
+        const submitBtn = document.getElementById('submitBtn') as HTMLButtonElement;
+        const submitText = document.getElementById('submitText') as HTMLSpanElement;
+        const loadingText = document.getElementById('loadingText') as HTMLSpanElement;
+        const successText = document.getElementById('successText') as HTMLSpanElement;
+        const errorText = document.getElementById('errorText') as HTMLSpanElement;
+
+        if (!form || !submitBtn) return;
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            successText.classList.add('hidden');
+            errorText.classList.add('hidden');
+
+
+            // Get form data
+            const formData = new FormData(form);
+            const emailData = {
+                name: formData.get('name') as string,
+                email: formData.get('email') as string,
+                message: formData.get('message') as string,
+            };
+
+            setLoadingState(true);
+
+            try {
+                const result = await sendEmail(emailData);
+                if (result.success) {
+                    showSuccess();
+                    form.reset();
+                } else {
+                    showError(result.error || 'Failed to send email. Please try again.');
+                }
+            } catch (error) {
+                console.error('Form submission error:', error);
+                showError('An unexpected error occurred. Please try again.');
+            } finally {
+                setLoadingState(false);
+            }
+        });
+
+
+        // Set loading state
+        // --------------------------------
+        function setLoadingState(loading: boolean) {
+            if (loading) {
+                submitBtn.disabled = true;
+                submitText.classList.add('hidden');
+                loadingText.classList.remove('hidden');
+            } else {
+                submitBtn.disabled = false;
+                submitText.classList.remove('hidden');
+                loadingText.classList.add('hidden');
+            }
+        }
+
+
+        // Show success message
+        // --------------------------------
+        function showSuccess() {
+            successText.classList.remove('hidden');
+            setTimeout(() => {
+                successText.classList.add('hidden');
+            }, 3000);
+        }
+
+        
+        // Show error message
+        // --------------------------------
+        function showError(message: string) {
+            errorText.textContent = message;
+            errorText.classList.remove('hidden');
+            setTimeout(() => {
+                errorText.classList.add('hidden');
+            }, 3000);
+        }
+    });
+</script>
