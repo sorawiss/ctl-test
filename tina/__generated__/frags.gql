@@ -1,0 +1,45 @@
+fragment PostParts on Post {
+  __typename
+  title
+  body
+}
+
+fragment ProductsParts on Products {
+  __typename
+  productName
+  uniqueSellingPoint
+  brand
+  location
+  pricePerUnit
+  minimumOrderQty
+  certifications
+  awards
+  image
+  socialMedia {
+    __typename
+    facebook
+  }
+  story
+  content
+}
+
+fragment BlogParts on Blog {
+  __typename
+  title
+  description
+  images
+}
+
+fragment AboutParts on About {
+  __typename
+  title
+  sections {
+    __typename
+    ... on AboutSectionsAboutSection {
+      imageSrc
+      imageAlt
+      isReverse
+      body
+    }
+  }
+}
