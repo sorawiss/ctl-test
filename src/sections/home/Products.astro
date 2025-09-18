@@ -7,7 +7,7 @@ const products = await getCollection("products");
 
 <section class="ProductsSection py-16">
     <div
-        class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 border-b-2 border-accent pb-[3rem]"
+        class="flex flex-wrap justify-between border-b-2 border-accent pb-[3rem]"
     >
         {products.map((product) => <ProductCard product={product} />)}
     </div>

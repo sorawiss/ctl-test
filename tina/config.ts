@@ -66,7 +66,7 @@ export default defineConfig({
           { type: "number", name: "pricePerUnit", label: "Price Per Unit", required: true },
           { type: "string", name: "unit", label: "Unit", required: true },
           { type: "number", name: "minimumOrderQty", label: "Minimum Order Quantity", required: true },
-          { type: "string", list: true, name: "certifications", label: "Certifications" },
+          { type: "string", list: true, name: "certifications", label: "Certifications", required: true },
           { type: "string", list: true, name: "awards", label: "Awards" },
           { type: "image", list: true, name: "image", label: "Images" },
           {
