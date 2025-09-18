@@ -3,9 +3,7 @@ productName: "Ros noir"
 uniqueSellingPoint: "Noodles Instant / Asian Seasoning sauce"
 brand: "Topclass Meditech Company"
 location: "16, 239 Chomrom 11 Alley, Thung Song Hong, Lak Si, Bangkok 10210"
-photoStatus: "Imported premium-grade ingredients"
 pricePerUnit: 32.00
-unit: "THB / Unit"
 minimumOrderQty: 1000
 certifications: ["FDA", "GMP", "GHPs", "HACCP", "Halal"]
 awards: ["Shark Tank Thailand 2025"]
