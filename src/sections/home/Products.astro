@@ -9,6 +9,6 @@ const products = await getCollection("products");
     <div
         class="flex flex-wrap justify-between border-b-2 border-accent pb-[3rem]"
     >
-        {products.map((product) => <ProductCard product={product} />)}
+        {products.slice(0, 3).map((product) => <ProductCard product={product} />)}
     </div>
 </section>
