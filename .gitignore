@@ -30,3 +30,6 @@ pnpm-debug.log*
 
 
 .env.development
+
+node_modules
+.env
