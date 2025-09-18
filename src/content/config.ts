@@ -31,7 +31,7 @@ const blogCollection = defineCollection({
     schema: z.object({
         title: z.string(),
         description: z.string(),
-        image: z.string(),
+        images: z.array(z.string())
     })
 })
 

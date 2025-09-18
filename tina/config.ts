@@ -81,6 +81,21 @@ export default defineConfig({
           { type: "rich-text", name: "content", label: "Content", isBody: true },
         ],
       },
+
+
+      // Blog
+      //--------------------------------
+      {
+        name: "blog",
+        label: "Blog",
+        path: "src/content/blog",
+        format: "md",
+        fields: [
+          { type: "string", name: "title", label: "Title", isTitle: true, required: true },
+          { type: "string", name: "description", label: "Description", required: true, ui: { component: "textarea" } },
+          { type: "image", name: "images", label: "Images", list: true},
+        ]
+      }
     ],
   },
 });

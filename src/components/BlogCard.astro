@@ -14,13 +14,13 @@ const { blog } = Astro.props;
     class="BlogCard group block transition-all duration-300 w-[20rem] rounded-2xl"
 >
     <!-- Blog Image -->
-    <div class="ImageWrapper relative">
+    <div class="ImageWrapper relative w-full h-[14.5rem] ">
         <Image
-            src={blog.data.image}
+            src={blog.data.images[0]}
             alt={blog.data.title}
             width={320}
             height={230}
-            class="object-contain"
+            class="w-full h-full object-cover"
         />
     </div>
 
@@ -32,7 +32,7 @@ const { blog } = Astro.props;
             {blog.data.title}
         </h2>
 
-        <div class="prose text-textsecondary">
+        <div class="prose text-textsecondary line-clamp-5 ">
             {blog.data.description}
         </div>
     </div>
