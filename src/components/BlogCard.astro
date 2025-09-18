@@ -27,12 +27,12 @@ const { blog } = Astro.props;
     <!-- Blog Info -->
     <div class="BlogInfo mt-[1rem]">
         <h2
-            class="text-lg font-semibold text-black mb-2 group-hover:text-accent transition-colors"
+            class="text-black mb-2 group-hover:text-accent transition-colors"
         >
             {blog.data.title}
         </h2>
 
-        <div class="prose text-textsecondary line-clamp-5 ">
+        <div class="prose text-black line-clamp-5 ">
             {blog.data.description}
         </div>
     </div>
