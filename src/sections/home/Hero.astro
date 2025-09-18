@@ -1,14 +1,19 @@
 ---
+import { Image } from "astro:assets";
+
 const { isHomePage } = Astro.props;
 ---
 
 <section class="relative flex items-center mt-[1rem] h-[26rem] ">
   <!-- Background -->
   <div class="absolute inset-0 z-0 w-full h-[26rem]">
-    <img
-      src="images/hero-background.jpg"
+    <Image
+      src="/images/hero-background.webp"
       alt="Background"
       class="w-full h-full object-contain"
+      width={1440}
+      height={1080}
+      fetchpriority="high"
     />
   </div>
 

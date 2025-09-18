@@ -41,10 +41,12 @@ const { Content } = await product.render();
             <div class="LikeIcon flex flex-row gap-2">
                 {
                     Array.from({ length: 3 }).map((_, index) => (
-                        <img
+                        <Image
                             src="/images/like.svg"
                             alt="Like"
                             class="size-[2rem] "
+                            width={20}
+                            height={20}
                         />
                     ))
                 }
