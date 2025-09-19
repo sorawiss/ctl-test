@@ -38,12 +38,18 @@ const blogCollection = defineCollection({
 const aboutCollection = defineCollection({
     type: "content",
     schema: z.object({
-        imageSrc: z.string(),
-        imageAlt: z.string(),
-        isReverse: z.boolean()
+        title: z.string(),
+        sections: z.array(
+            z.object({
+                _template: z.string(),
+                imageSrc: z.string(),
+                imageAlt: z.string(),
+                isReverse: z.boolean().optional(),
+                body: z.string(),
+            })
+        ),
     })
 })
-
 
 
 export const collections = {

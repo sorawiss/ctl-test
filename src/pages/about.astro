@@ -4,34 +4,33 @@ import Hero from "../sections/home/Hero.astro";
 import AboutContent from "../components/AboutContent.astro";
 import InquriyForm from "../sections/InquriyForm.astro";
 import { getCollection } from "astro:content";
+import { marked } from "marked";
 
 const about = await getCollection("about");
 ---
 
 <Layout>
     <Hero>
-		About <span class="text-accent">CATHAILOG</span>
+        About <span class="text-accent">CATHAILOG</span>
     </Hero>
 
     <h1 class="text-center mt-[4rem]">About Us</h1>
-    <h2 class="text-center text-[2rem] w-3/4 mx-auto py-[2rem] " >
-        From Local Creativity to Global Shelves — <span class="text-accent" >CaTHAIlog</span> is where Thai
-        products meet the world.
+    <h2 class="text-center text-[2rem] w-3/4 mx-auto py-[2rem]">
+        From Local Creativity to Global Shelves — <span class="text-accent"
+            >CaTHAIlog</span
+        > is where Thai products meet the world.
     </h2>
     {
-        about.map(async (item) => {
-            const { imageSrc, imageAlt, isReverse } = item.data;
-            const { Content } = await item.render();
-            return (
+        about[0] &&
+            about[0].data.sections.map((section) => (
                 <AboutContent
-                    imageSrc={imageSrc}
-                    imageAlt={imageAlt}
-                    isReverse={isReverse}
+                    imageSrc={section.imageSrc}
+                    imageAlt={section.imageAlt}
+                    isReverse={section.isReverse}
                 >
-                    <Content />
+                    <div set:html={marked.parse(section.body)} />
                 </AboutContent>
-            );
-        })
+            ))
     }
     <InquriyForm />
 </Layout>
