@@ -3,47 +3,29 @@ import Layout from "../layouts/Layout.astro";
 import Hero from "../sections/home/Hero.astro";
 import AboutContent from "../components/AboutContent.astro";
 import InquriyForm from "../sections/InquriyForm.astro";
+import { getCollection } from "astro:content";
 
-const aboutContent = [
-    {
-        imageSrc: "/images/hero-background.jpg",
-        imageAlt: "CaTHAllog product showcase",
-        isReverse: true,
-    },
-];
+const about = await getCollection("about");
 ---
 
 <Layout>
     <Hero isHomePage={false} />
 
     <h1 class="text-center mt-[4rem]">About Us</h1>
-    <AboutContent
-        imageSrc="/images/hero-background.jpg"
-        imageAlt="CaTHAllog product showcase"
-        isReverse={true}
-    >
-        <h2 class="leading-tight !text-[2rem]">What is CaTHAllog?</h2>
-        <p class="!text-[0.9rem] text-black leading-tight">
-            Bring authentic Thai flavor to your kitchen in minutes with our
-            Instant Cooking Basil Sauce—perfect for stir-fries, rice, or
-            noodles. Made with real Thai basil and aromatic herbs, it delivers
-            bold, savory heat without the prep.Bring authentic Thai flavor to
-            your kitchen in minutes with our Instant Cooking Basil Sauce—perfect
-            for stir-fries, rice, or noodles. Made with real Thai basil and
-            aromatic herbs, it delivers bold, savory heat without the prep.Bring
-            authentic Thai flavor to your kitchen in minutes with our Instant
-            Cooking Basil Sauce—perfect for stir-fries, rice, or noodles. Made
-            with real Thai basil and aromatic herbs, it delivers bold, savory
-            heat without the prep.
-        </p>
-    </AboutContent>
-
-    <AboutContent
-        imageSrc="/images/hero-background.jpg"
-        imageAlt="CaTHAllog product showcase"
-        isReverse={false}
-    >
-        <h2 class="leading-tight !text-[2rem]">What is CaTHAllog?</h2>
-    </AboutContent>
+    {
+        about.map(async (item) => {
+            const { imageSrc, imageAlt, isReverse } = item.data;
+            const { Content } = await item.render();
+            return (
+                <AboutContent
+                    imageSrc={imageSrc}
+                    imageAlt={imageAlt}
+                    isReverse={isReverse}
+                >
+                    <Content />
+                </AboutContent>
+            );
+        })
+    }
     <InquriyForm />
 </Layout>

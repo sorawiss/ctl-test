@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@plugin '@tailwindcss/typography';
 
 
 @theme {
@@ -28,7 +29,7 @@ h2 {
 }
 
 p {
-    @apply text-[0.9rem] font-normal ;
+    @apply text-[0.8rem] font-normal ;
 }
 
 .nav-link {

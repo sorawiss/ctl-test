@@ -91,9 +91,49 @@ export default defineConfig({
         fields: [
           { type: "string", name: "title", label: "Title", isTitle: true, required: true },
           { type: "string", name: "description", label: "Description", required: true, ui: { component: "textarea" } },
-          { type: "image", name: "images", label: "Images", list: true},
+          { type: "image", name: "images", label: "Images", list: true },
         ]
-      }
+      },
+
+
+      // About
+      //--------------------------------
+      {
+        name: "about",
+        label: "About",
+        path: "src/content/about",
+        format: "md",
+        fields: [
+          {
+            type: "image",
+            name: "imageSrc",
+            label: "Image",
+            required: true,
+          },
+          {
+            type: "string",
+            name: "imageAlt",
+            label: "Image Alt Text",
+            required: true,
+          },
+          {
+            type: "boolean",
+            name: "isReverse",
+            label: "Reverse Layout",
+            required: false,
+            ui: {
+              description: "Swap image/text columns on large screens",
+            },
+          },
+          {
+            type: "rich-text",
+            name: "content",
+            label: "Content",
+            isBody: true,
+            required: true,
+          }
+        ],
+      },
     ],
   },
 });

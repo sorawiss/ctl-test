@@ -1,8 +1,7 @@
 ---
 import { clsx } from "clsx";
 
-// Component props
-export interface Props {    
+export interface Props {
     imageSrc?: string;
     imageAlt?: string;
     isReverse?: boolean;
@@ -11,17 +10,16 @@ export interface Props {
 const { imageSrc, imageAlt, isReverse } = Astro.props;
 ---
 
-<div class="max-w-6xl mx-auto mt-[6rem] mb-[4rem]  ">
-    <div class={clsx(
-        "flex flex-col items-center gap-8 h-[16rem]",
-        isReverse ? "lg:flex-row-reverse" : "lg:flex-row"
-    )}>
-        
+<div class="max-w-6xl mx-auto mt-[6rem] mb-[4rem]">
+    <div
+        class={clsx(
+            "flex items-stretch gap-8", // 
+            isReverse ? "lg:flex-row-reverse" : "lg:flex-row",
+        )}
+    >
         <!-- Image -->
-        <div class="w-full">
-            <div
-                class="relative overflow-hidden rounded-lg  w-[31rem] h-[16rem]"
-            >
+        <div class="flex-1">
+            <div class="relative h-full overflow-hidden ">
                 <img
                     src={imageSrc}
                     alt={imageAlt}
@@ -31,7 +29,7 @@ const { imageSrc, imageAlt, isReverse } = Astro.props;
         </div>
 
         <!-- Content -->
-        <div class="w-full flex flex-col justify-between  h-full ">
+        <div class="flex-1 prose prose-sm flex flex-col justify-center">
             <slot />
         </div>
     </div>
