@@ -1,27 +1,57 @@
 ---
 import { Image } from "astro:assets";
+const services = [
+    {
+        key: 1,
+        className: "Global Connection",
+        src: "/images/deliver.svg",
+        alt: "Global Connection",
+        title: "Global Connection",
+        description:
+            "We act as a bridge — linking Thai entrepreneurs with distributors and retailers worldwide.",
+    },
+    {
+        key: 2,
+        className: "Curated Catalog",
+        src: "/images/box-offering.svg",
+        alt: "Curated Catalog",
+        title: "Curated Catalog",
+        description:
+            "Our platform features carefully selected Thai products that meet market potential and showcase unique creativity.",
+    },
+    {
+        key: 3,
+        className: "Business Opportunities",
+        src: "/images/verified.svg",
+        alt: "Business Opportunities",
+        title: "Business Opportunities",
+        description:
+            "We create visibility for Thai brands, opening doors for collaboration, trade, and long-term growth.",
+    },
+];
 ---
 
-
-<section class="flex flex-col items-center justify-center mt-[3rem] gap-[3.2rem] border-b-2 border-accent pb-[3rem] ">
+<section
+    class="flex flex-col items-center justify-center mt-[3rem] gap-[3.2rem] border-b-2 border-accent pb-[3rem]"
+>
     <h1>Our Service</h1>
-    <div class="grid grid-cols-1 gap-[5rem] md:grid-cols-3">
-        <div class="deliver our-service-card ">
-            <Image src="/images/deliver.svg" alt="Deliver" width={166} height={122} class={" w-[10rem] h-[7.5rem]"} />
-            <h2 class="mt-[2.75rem] " >Where we deliver</h2>
-            <p class="text-center text-gray-600 w-[13.5rem] " >We currently serve mainly New York B2B Clients.</p>
-        </div>
-
-        <div class="offering our-service-card">
-            <Image src="/images/box-offering.svg" alt="Offering" width={166} height={122} class={" w-[10rem] h-[7.5rem]"} />
-            <h2 class="mt-[2.75rem] " >Where we deliver</h2>
-            <p class="text-center text-gray-600 w-[13.5rem] " >We currently serve mainly New York B2B Clients.</p>
-        </div>
-
-        <div class="verified our-service-card">
-            <Image src="/images/verified.svg" alt="Verified" width={166} height={122} class={" w-[10rem] h-[7.5rem]"} />
-            <h2 class="mt-[2.75rem] " >Where we deliver</h2>
-            <p class="text-center text-gray-600 w-[13.5rem] " >We currently serve mainly New York B2B Clients.</p>
-        </div>
+    <div class="grid grid-cols-1  md:grid-cols-3">
+        {
+            services.map((service) => (
+                <div class={`${service.className} our-service-card`}>
+                    <Image
+                        src={service.src}
+                        alt={service.alt}
+                        width={166}
+                        height={122}
+                        class={" w-[10rem] h-[7.5rem]"}
+                    />
+                    <h2 class="mt-[2.75rem]">{service.title}</h2>
+                    <p class="text-center text-gray-600 w-[13.5rem]">
+                        {service.description}
+                    </p>
+                </div>
+            ))
+        }
     </div>
 </section>
