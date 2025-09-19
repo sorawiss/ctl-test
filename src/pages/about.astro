@@ -12,6 +12,10 @@ const about = await getCollection("about");
     <Hero isHomePage={false} />
 
     <h1 class="text-center mt-[4rem]">About Us</h1>
+    <h2 class="text-center text-[2rem] w-3/4 mx-auto py-[2rem] " >
+        From Local Creativity to Global Shelves — <span class="text-accent" >CaTHAIlog</span> is where Thai
+        products meet the world.
+    </h2>
     {
         about.map(async (item) => {
             const { imageSrc, imageAlt, isReverse } = item.data;
