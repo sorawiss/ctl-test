@@ -5,30 +5,42 @@ import { Image } from "astro:assets";
 const navigationLinks = [
     {
         title: "Navigation",
-        links: ["Home", "Our Products", "Our Brands", "Inquiry Form"],
+        links: ["Home", "About Us", "Products", "Inquiry Form"],
     },
     {
         title: "Products",
-        links: ["For Cooking", "Snacks", "Beverages", "Desserts"],
+        links: ["Cookies Policy", "Privacy Policy", "Terms of Use", "California Residents"],
+    }
+];
+
+
+const SocialMedia = [
+    {
+        "name": "Facebook",
+        "link": "https://www.facebook.com/",
+        "icon": "/icons/facebook.svg"
     },
     {
-        title: "Categories",
-        links: ["For Cooking", "Snacks", "Beverages", "Desserts"],
+        "name": "Youtube",
+        "link": "https://www.youtube.com/",
+        "icon": "/icons/youtube.svg"
     },
-];
-
-const corporatePartners = [
-    { name: "Partner 1", logo: "/images/partners/partner1.png" },
-    { name: "Partner 2", logo: "/images/partners/partner2.png" },
-    { name: "Partner 3", logo: "/images/partners/partner3.png" },
-];
+    {
+        "name": "Instagram",
+        "link": "https://www.instagram.com/",
+        "icon": "/icons/ig.svg"
+    },
+]
 ---
 
-<footer class="bg-black text-white w-full mt-[6rem]">
+<footer class="bg-[#1E1E1E] text-white w-full mt-[6rem] py-[1rem] ">
+
+    <div class="max-w-5xl h-[1px] bg-white mx-auto "></div>
+
     <div class="container mx-auto px-4 py-8 max-w-5xl">
-        <div class="grid grid-cols-1 lg:grid-cols-5 gap-8">
+        <div class="grid grid-cols-1 lg:grid-cols-4 gap-8">
             <!-- Brand Identity -->
-            <div class="lg:col-span-2">
+            <div class="lg:col-span-2 flex flex-col gap-[1rem] ">
                 <div class="flex items-center gap-[0.5rem] mb-[1rem]">
                     <!-- Circular Logo -->
                     <Image
@@ -42,11 +54,22 @@ const corporatePartners = [
                     <div>
                         <h2 class="text-2xl font-bold">CatThailog</h2>
                     </div>
-
-                    
                 </div>
-                        <p>Location : 43-11 28th Avenue Astoria, NY, 11103</p>
 
+                <!-- Location -->
+                <p class="!text-[1rem] !font-bold w-[12rem] " >Location : 43-11 28th Avenue Astoria, NY, 11103</p>
+
+                <!-- Social Media -->
+                <div class="SocialMedia flex gap-[1rem] w-[12rem] ">
+                    {
+                        SocialMedia.map((social) => (
+                            <a href={social.link} class="text-gray-300 hover:text-white transition-colors text-[1rem] font-bold ">
+                                <Image src={social.icon} alt={social.name} width={46} height={46} />
+                            </a>
+                        ))
+                    }
+
+                </div>
             </div>
 
             <!-- Navigation Links -->
