@@ -1,15 +1,17 @@
 ---
-import Layout from '../layouts/Layout.astro';
-import Hero from '../sections/home/Hero.astro';
-import OurServices from '../sections/home/OurServices.astro';
-import PartnerSection from '../sections/home/PartnerSection.astro';
-import Products from '../sections/home/Products.astro';
-import Blog from '../sections/home/Blog.astro';
-import InquriyForm from '../sections/InquriyForm.astro';
+import Layout from "../layouts/Layout.astro";
+import Hero from "../sections/home/Hero.astro";
+import OurServices from "../sections/home/OurServices.astro";
+import PartnerSection from "../sections/home/PartnerSection.astro";
+import Products from "../sections/home/Products.astro";
+import Blog from "../sections/home/Blog.astro";
+import InquriyForm from "../sections/InquriyForm.astro";
 ---
 
 <Layout>
-	<Hero isHomePage={true} />
+	<Hero>
+		Welcome to <span class="text-accent">CATHAILOG</span>
+	</Hero>
 	<OurServices />
 	<Products />
 	<PartnerSection />
