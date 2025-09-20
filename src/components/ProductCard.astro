@@ -15,7 +15,7 @@ const { Content } = await product.render();
     class="ProductCard group block transition-all duration-300 w-[20rem] rounded-2xl"
 >
     <!-- Product Image -->
-    <div class="ImageWrapper relative overflow-hidden w-[20rem] h-[14.5rem] ">
+    <div class="ImageWrapper relative overflow-hidden w-[20rem] h-[14.5rem]">
         <Image
             src={product.data.image[0]}
             alt={product.data.productName}
@@ -27,9 +27,7 @@ const { Content } = await product.render();
 
     <!-- Product Info -->
     <div class="ProductInfo mt-[1rem]">
-        <h2
-            class="text-black mb-2 group-hover:text-accent transition-colors"
-        >
+        <h2 class="text-black mb-2 group-hover:text-accent transition-colors">
             {product.data.productName}
         </h2>
 
@@ -37,7 +35,7 @@ const { Content } = await product.render();
             <Content />
         </div>
 
-        <div class="LikeAndPrice flex justify-between items-center mt-[1rem] ">
+        <div class="LikeAndPrice flex justify-between items-center mt-[1rem]">
             <div class="LikeIcon flex flex-row gap-2">
                 {
                     Array.from({ length: 3 }).map((_, index) => (
@@ -51,11 +49,12 @@ const { Content } = await product.render();
                     ))
                 }
             </div>
-            <div class="Price">
+            
+            <!-- <div class="Price">
                 <span class="text-[1.25rem] font-bold text-black">
                     Starts at ${product.data.pricePerUnit}
                 </span>
-            </div>
+            </div> -->
         </div>
     </div>
 </a>
