@@ -22,7 +22,7 @@ const { blog } = Astro.props as { blog: CollectionEntry<"blog"> };
         <h1>{blog.data.title}</h1>
 
         {
-            blog.data.sections.slice(3).map((section) => {
+            blog.data.sections.map((section) => {
                 return (
                     <AboutContent
                         imageSrc={section.imageSrc}
