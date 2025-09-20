@@ -17,7 +17,9 @@ const { blog } = Astro.props as { blog: CollectionEntry<"blog"> };
 ---
 
 <Layout>
-    <Hero><span class="text-accent">CATHAILOG</span> Interview</Hero>
+    <Hero heroImage={blog.data.heroImage}>
+        <span class="text-accent">CATHAILOG</span> Interview
+    </Hero>
     <div class="BlogContainer flex flex-col items-center mt-[4rem]">
         <h1>{blog.data.title}</h1>
 
