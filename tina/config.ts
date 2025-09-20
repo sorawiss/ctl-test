@@ -81,21 +81,6 @@ export default defineConfig({
       },
 
 
-      // Blog
-      //--------------------------------
-      {
-        name: "blog",
-        label: "Blog",
-        path: "src/content/blog",
-        format: "md",
-        fields: [
-          { type: "string", name: "title", label: "Title", isTitle: true, required: true },
-          { type: "string", name: "description", label: "Description", required: true, ui: { component: "textarea" } },
-          { type: "image", name: "images", label: "Images", list: true },
-        ]
-      },
-
-
       // About
       //--------------------------------
       {
@@ -131,6 +116,53 @@ export default defineConfig({
           },
         ],
       },
+
+
+      // Blog
+      //--------------------------------
+      {
+        name: "blog",
+        label: "Blog",
+        path: "src/content/blog",
+        format: "md",
+        fields: [
+          { type: "string", name: "title", label: "Title", isTitle: true, required: true },
+          { type: "image", name: "heroImage", label: "Hero Image", required: true },
+          { type: "image", name: "thumbnail", label: "Thumbnail", required: true },
+          {
+            type: "object", name: "sections", label: "Sections", list: true, ui: { visualSelector: true }, 
+            templates: [
+              {
+                name: "textMedia",
+                label: "Text & Media",
+                fields: [
+                  { type: "string", name: "title", label: "Heading" },
+                  {
+                    type: "rich-text",
+                    name: "body",
+                    label: "Body",
+                  },
+                  {
+                    type: "image",
+                    name: "imageSrc",
+                    label: "Image",
+                    required: true,
+                  },
+                  {
+                    type: "string",
+                    name: "align",
+                    label: "Image Position",
+                    options: [
+                      { value: "left", label: "Left" },
+                      { value: "right", label: "Right" },
+                    ],
+                  },
+                ],
+              },
+            ]
+          }
+        ]
+      }
     ],
   },
 });

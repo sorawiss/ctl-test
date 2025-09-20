@@ -28,8 +28,17 @@ const blogCollection = defineCollection({
     type: "content",
     schema: z.object({
         title: z.string(),
-        description: z.string(),
-        images: z.array(z.string())
+        heroImage: z.string(),
+        thumbnail: z.string(),
+        sections: z.array(
+            z.object({
+                _template: z.string(),
+                title: z.string(),
+                body: z.string(),
+                imageSrc: z.string(),
+                align: z.string(),
+            })
+        ),
     })
 })
 
