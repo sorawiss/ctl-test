@@ -4,7 +4,7 @@ sections:
   - _template: aboutSection
     imageSrc: "/images/about/1.jpg"
     imageAlt: "CaTHAllog product showcase"
-    isReverse: true
+    align: "right"
     body: |
       CaTHAIlog is a platform designed to empower Thai entrepreneurs and emerging creators to reach international markets. Through a curated catalog, we showcase high-quality products and innovations that reflect the unique identity and creativity of Thailand.
 
@@ -15,7 +15,7 @@ sections:
   - _template: aboutSection
     imageSrc: "/images/about/2.jpg"
     imageAlt: "CaTHAllog product showcase"
-    isReverse: false
+    align: "left"
     body: |
       ### Why CaTHAIlog? 
       - Global Reach: A network of distributors and business partners across multiple regions.

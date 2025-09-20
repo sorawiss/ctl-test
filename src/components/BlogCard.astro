@@ -1,6 +1,7 @@
 ---
 import { Image } from "astro:assets";
 import type { CollectionEntry } from "astro:content";
+import { marked } from "marked";
 
 interface Props {
     blog: CollectionEntry<"blog">;
@@ -32,8 +33,6 @@ const { blog } = Astro.props;
             {blog.data.title}
         </h2>
 
-        <p class="prose text-black line-clamp-5 prose-sm ">
-            {blog.data.sections[0].body}
-        </p>
+        <div class="prose text-black line-clamp-5 prose-sm" set:html={marked(blog.data.sections[0].body)} />
     </div>
 </a>

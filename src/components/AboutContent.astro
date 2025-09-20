@@ -4,17 +4,17 @@ import { clsx } from "clsx";
 export interface Props {
     imageSrc?: string;
     imageAlt?: string;
-    isReverse?: boolean;
+    align?: "left" | "right";
 }
 
-const { imageSrc, imageAlt, isReverse } = Astro.props;
+const { imageSrc, imageAlt, align } = Astro.props;
 ---
 
 <div class="max-w-6xl mx-auto mt-[2rem] ">
     <div
         class={clsx(
             "flex items-stretch gap-8", // 
-            isReverse ? "lg:flex-row-reverse" : "lg:flex-row",
+            align === "left" ? "lg:flex-row-reverse" : "lg:flex-row",
         )}
     >
         <!-- Image -->

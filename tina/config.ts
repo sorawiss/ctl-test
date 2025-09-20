@@ -108,7 +108,12 @@ export default defineConfig({
                 fields: [
                   { type: "image", name: "imageSrc", label: "Image", required: true },
                   { type: "string", name: "imageAlt", label: "Alt", required: true },
-                  { type: "boolean", name: "isReverse", label: "Reverse layout" },
+                  {
+                    type: "string", name: "align", label: "Image Position", options: [
+                      { value: "left", label: "Left" },
+                      { value: "right", label: "Right" },
+                    ]
+                  },
                   { type: "rich-text", name: "body", label: "Body", isBody: true },
                 ],
               },
@@ -130,13 +135,12 @@ export default defineConfig({
           { type: "image", name: "heroImage", label: "Hero Image", required: true },
           { type: "image", name: "thumbnail", label: "Thumbnail", required: true },
           {
-            type: "object", name: "sections", label: "Sections", list: true, ui: { visualSelector: true }, 
+            type: "object", name: "sections", label: "Sections", list: true,
             templates: [
               {
                 name: "textMedia",
                 label: "Text & Media",
                 fields: [
-                  { type: "string", name: "title", label: "Heading" },
                   {
                     type: "rich-text",
                     name: "body",
@@ -150,8 +154,15 @@ export default defineConfig({
                   },
                   {
                     type: "string",
+                    name: "imageAlt",
+                    label: "Alt",
+                    required: true,
+                  },
+                  {
+                    type: "string",
                     name: "align",
                     label: "Image Position",
+                    required: true,
                     options: [
                       { value: "left", label: "Left" },
                       { value: "right", label: "Right" },
