@@ -13,17 +13,17 @@ const { imageSrc, imageAlt, align } = Astro.props;
 <div class="mx-auto mt-[2rem] ">
     <div
         class={clsx(
-            "flex items-center gap-8", // 
+            "flex items-stretch gap-8", // 
             align === "left" ? "lg:flex-row-reverse" : "lg:flex-row",
         )}
     >
         <!-- Image -->
-        <div class="flex-1">
-            <div class="relative  overflow-hidden ">
+        <div class="flex-1 ">
+            <div class="relative h-full  overflow-hidden ">
                 <img
                     src={imageSrc}
                     alt={imageAlt}
-                    class="w-full h-full "
+                    class="w-full h-full object-cover "
                 />
             </div>
         </div>
