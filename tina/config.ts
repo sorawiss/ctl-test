@@ -58,7 +58,7 @@ export default defineConfig({
         path: "src/content/products",
         format: "md",
         fields: [
-          { type: "string", name: "productName", label: "Product Name", required: true },
+          { type: "string", name: "productName", label: "Product Name", required: true, isTitle: true },
           { type: "string", name: "uniqueSellingPoint", label: "Unique Selling Point", required: true },
           { type: "string", name: "brand", label: "Brand", required: true },
           { type: "string", name: "location", label: "Location", required: true },
