@@ -29,7 +29,7 @@ h2 {
 }
 
 p {
-    @apply text-[0.8rem] font-normal ;
+    @apply text-[1rem] font-normal ;
 }
 
 .nav-link {
