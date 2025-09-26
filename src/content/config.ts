@@ -12,12 +12,9 @@ const productCollection = defineCollection({
         minimumOrderQty: z.number(),
         certifications: z.array(z.string()),
         awards: z.array(z.string()).optional(),
+        description: z.string().optional(),
         image: z.array(z.string()),
-        socialMedia: z
-            .object({
-                facebook: z.string().url().optional(),
-            })
-            .optional(),
+        socialMedia: z.array(z.string()),
         story: z.string().optional(),
     })
 })

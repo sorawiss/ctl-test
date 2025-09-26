@@ -91,7 +91,7 @@ const { Content } = await product.render();
                                 Social Media:
                             </span>
                             <span class="text-textsecondary">
-                                {product.data.socialMedia.facebook}
+                                {product.data.socialMedia.join(", ")}
                             </span>
                         </div>
                     )

@@ -67,14 +67,8 @@ export default defineConfig({
           { type: "string", list: true, name: "certifications", label: "Certifications", required: true },
           { type: "string", list: true, name: "awards", label: "Awards" },
           { type: "image", list: true, name: "image", label: "Images" },
-          {
-            type: "object",
-            name: "socialMedia",
-            label: "Social Media",
-            fields: [
-              { type: "string", name: "facebook", label: "Facebook URL" },
-            ],
-          },
+          { type: "string", name: "description", label: "Description", required: false },
+          { type: "string", list: true, name: "socialMedia", label: "Social Media" },
           { type: "string", name: "story", label: "Story", ui: { component: "textarea" } },
           { type: "rich-text", name: "content", label: "Content", isBody: true },
         ],

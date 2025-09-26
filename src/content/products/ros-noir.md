@@ -12,8 +12,7 @@ image: [
   "/images/products/ros-noir/2.JPG",
   "/images/products/ros-noir/3.JPG"
 ]
-socialMedia:
-  facebook: "https://www.facebook.com/RosNoirOfficial"
+socialMedia: ["https://www.facebook.com/RosNoirOfficial"]
 ---
 
 
