@@ -28,8 +28,17 @@ const blogCollection = defineCollection({
     type: "content",
     schema: z.object({
         title: z.string(),
-        description: z.string(),
-        images: z.array(z.string())
+        heroImage: z.string(),
+        thumbnail: z.string(),
+        sections: z.array(
+            z.object({
+                _template: z.string(),
+                body: z.string(),
+                imageSrc: z.string(),
+                imageAlt: z.string(),
+                align: z.enum(["left", "right"]),
+            })
+        ),
     })
 })
 
@@ -44,7 +53,7 @@ const aboutCollection = defineCollection({
                 _template: z.string(),
                 imageSrc: z.string(),
                 imageAlt: z.string(),
-                isReverse: z.boolean().optional(),
+                align: z.enum(["left", "right"]),
                 body: z.string(),
             })
         ),

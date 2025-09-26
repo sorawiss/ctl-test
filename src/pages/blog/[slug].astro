@@ -1,0 +1,40 @@
+---
+import { getCollection, type CollectionEntry } from "astro:content";
+import Layout from "../../layouts/Layout.astro";
+import Hero from "../../sections/home/Hero.astro";
+import AboutContent from "../../components/AboutContent.astro";
+import { marked } from "marked";
+
+export async function getStaticPaths() {
+    const blogs = await getCollection("blog");
+    return blogs.map((blog: CollectionEntry<"blog">) => ({
+        params: { slug: blog.slug },
+        props: { blog },
+    }));
+}
+
+const { blog } = Astro.props as { blog: CollectionEntry<"blog"> };
+---
+
+<Layout>
+    <Hero heroImage={blog.data.heroImage}>
+        <span class="text-accent">CATHAILOG</span> Interview
+    </Hero>
+    <div class="BlogContainer flex flex-col items-center mt-[4rem]">
+        <h1>{blog.data.title}</h1>
+
+        {
+            blog.data.sections.map((section) => {
+                return (
+                    <AboutContent
+                        imageSrc={section.imageSrc}
+                        imageAlt={section.imageAlt}
+                        align={section.align}
+                    >
+                        <div set:html={marked.parse(section.body)} />
+                    </AboutContent>
+                );
+            })
+        }
+    </div>
+</Layout>

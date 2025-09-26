@@ -58,7 +58,7 @@ export default defineConfig({
         path: "src/content/products",
         format: "md",
         fields: [
-          { type: "string", name: "productName", label: "Product Name", required: true },
+          { type: "string", name: "productName", label: "Product Name", required: true, isTitle: true },
           { type: "string", name: "uniqueSellingPoint", label: "Unique Selling Point", required: true },
           { type: "string", name: "brand", label: "Brand", required: true },
           { type: "string", name: "location", label: "Location", required: true },
@@ -78,21 +78,6 @@ export default defineConfig({
           { type: "string", name: "story", label: "Story", ui: { component: "textarea" } },
           { type: "rich-text", name: "content", label: "Content", isBody: true },
         ],
-      },
-
-
-      // Blog
-      //--------------------------------
-      {
-        name: "blog",
-        label: "Blog",
-        path: "src/content/blog",
-        format: "md",
-        fields: [
-          { type: "string", name: "title", label: "Title", isTitle: true, required: true },
-          { type: "string", name: "description", label: "Description", required: true, ui: { component: "textarea" } },
-          { type: "image", name: "images", label: "Images", list: true },
-        ]
       },
 
 
@@ -123,7 +108,12 @@ export default defineConfig({
                 fields: [
                   { type: "image", name: "imageSrc", label: "Image", required: true },
                   { type: "string", name: "imageAlt", label: "Alt", required: true },
-                  { type: "boolean", name: "isReverse", label: "Reverse layout" },
+                  {
+                    type: "string", name: "align", label: "Image Position", options: [
+                      { value: "left", label: "Left" },
+                      { value: "right", label: "Right" },
+                    ]
+                  },
                   { type: "rich-text", name: "body", label: "Body", isBody: true },
                 ],
               },
@@ -131,6 +121,59 @@ export default defineConfig({
           },
         ],
       },
+
+
+      // Blog
+      //--------------------------------
+      {
+        name: "blog",
+        label: "Blog",
+        path: "src/content/blog",
+        format: "md",
+        fields: [
+          { type: "string", name: "title", label: "Title", isTitle: true, required: true },
+          { type: "image", name: "heroImage", label: "Hero Image", required: true },
+          { type: "image", name: "thumbnail", label: "Thumbnail", required: true },
+          {
+            type: "object", name: "sections", label: "Sections", list: true,
+            templates: [
+              {
+                name: "textMedia",
+                label: "Text & Media",
+                fields: [
+                  {
+                    type: "rich-text",
+                    name: "body",
+                    label: "Body",
+                  },
+                  {
+                    type: "image",
+                    name: "imageSrc",
+                    label: "Image",
+                    required: true,
+                  },
+                  {
+                    type: "string",
+                    name: "imageAlt",
+                    label: "Alt",
+                    required: true,
+                  },
+                  {
+                    type: "string",
+                    name: "align",
+                    label: "Image Position",
+                    required: true,
+                    options: [
+                      { value: "left", label: "Left" },
+                      { value: "right", label: "Right" },
+                    ],
+                  },
+                ],
+              },
+            ]
+          }
+        ]
+      }
     ],
   },
 });

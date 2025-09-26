@@ -28,7 +28,7 @@ if (query) {
 
 <Layout>
     <section class="ProductListPage">
-        <Hero>
+        <Hero heroImage="/images/hero-background.webp">
            Products of <span class="text-accent">CATHAILOG</span>
         </Hero>
 
@@ -38,7 +38,7 @@ if (query) {
             <h1>Products</h1>
             <SearchBar />
 
-            <div class="ProductList flex flex-wrap w-full justify-between">
+            <div class="ProductList flex flex-wrap w-full justify-between gap-y-[1rem] ">
                 {
                     filteredProducts.length > 0 ? (
                         filteredProducts.map((product) => {
