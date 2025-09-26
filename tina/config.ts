@@ -64,7 +64,14 @@ export default defineConfig({
           { type: "string", name: "location", label: "Location", required: true },
           { type: "number", name: "pricePerUnit", label: "Price Per Unit", required: true },
           { type: "number", name: "minimumOrderQty", label: "Minimum Order Quantity", required: true },
-          { type: "string", list: true, name: "certifications", label: "Certifications", required: true },
+          { type: "string", list: true, name: "certifications", label: "Certifications", required: true, options: [
+            { value: "FDA", label: "FDA" },
+            { value: "HALAL", label: "HALAL" },
+            { value: "GMP", label: "GMP" },
+            { value: "HACCP", label: "HACCP" },
+            { value: "OTOP", label: "OTOP" },
+            { value: "THAI SELECT", label: "THAI SELECT" }
+          ] },
           { type: "string", list: true, name: "awards", label: "Awards" },
           { type: "image", list: true, name: "image", label: "Images" },
           { type: "string", name: "description", label: "Description", required: false },
