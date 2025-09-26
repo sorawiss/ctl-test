@@ -6,15 +6,14 @@ interface Props {
 }
 
 const { product } = Astro.props;
-const { Content } = await product.render();
 ---
 
 <div class="ProductDetails flex flex-col justify-between">
     <div class="DescriptionWrapper flex flex-col mt-[3rem] ">
         <h1 class="text-4xl font-bold mb-4">{product.data.productName}</h1>
-        <div class="text-lg text-textsecondary mb-8 prose ">
-            <Content />
-        </div>
+        <p class="text-lg text-textsecondary mb-8 prose ">
+            {product.data.description}
+        </p>
     </div>
 
     <div class="py-[1rem] border-t border-b border-textsecondary/20 ">

@@ -15,7 +15,6 @@ const productCollection = defineCollection({
         description: z.string().optional(),
         image: z.array(z.string()),
         socialMedia: z.array(z.string()),
-        story: z.string().optional(),
     })
 })
 

@@ -31,9 +31,9 @@ const { Content } = await product.render();
             {product.data.productName}
         </h2>
 
-        <div class="prose prose-sm text-gray-700 line-clamp-5 mt-2">
-            <Content class="[&>p]:m-0 [&>p:not(:first-child)]:mt-2" />
-        </div>
+        <p class="prose prose-sm line-clamp-5 mt-2">
+            {product.data.description}
+        </p>
 
         <div class="LikeAndPrice flex justify-between items-center mt-[1rem]">
             <div class="LikeIcon flex flex-row gap-2">

@@ -69,7 +69,6 @@ export default defineConfig({
           { type: "image", list: true, name: "image", label: "Images" },
           { type: "string", name: "description", label: "Description", required: false },
           { type: "string", list: true, name: "socialMedia", label: "Social Media" },
-          { type: "string", name: "story", label: "Story", ui: { component: "textarea" } },
           { type: "rich-text", name: "content", label: "Content", isBody: true },
         ],
       },
