@@ -1,6 +1,6 @@
 ---
 productName: Ban-Arun
-uniqueSellingPoint: 'Bold Thai flavor, 100% vegan, MSG-free'
+uniqueSellingPoint: 'Bold Thai flavor, 100% vegan, no MSG'
 brand: Ban-Arun
 location: '-'
 pricePerUnit: 210
