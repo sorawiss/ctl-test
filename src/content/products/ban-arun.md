@@ -15,7 +15,7 @@ image:
   - /products-image/ban-arun/IMG_0701-min.JPG
 description: >-
   Authentic Thai vegan chili paste, packed with fresh spices and bold flavor,
-  MSG-free, and 100% vegan for a deliciously healthy choice with any meal.
+  MSG free, and 100% vegan for a deliciously healthy choice with any meal.
 socialMedia:
   - 'https://www.facebook.com/8arun8/'
 ---
