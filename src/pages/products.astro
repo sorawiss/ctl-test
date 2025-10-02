@@ -1,4 +1,6 @@
 ---
+export const prerender = false;
+
 import { getCollection, type CollectionEntry } from "astro:content";
 import Layout from "../layouts/Layout.astro";
 import Hero from "../sections/home/Hero.astro";
@@ -16,11 +18,13 @@ if (query) {
         const uniqueSellingPoint =
             product.data.uniqueSellingPoint.toLowerCase();
         const brand = product.data.brand.toLowerCase();
+        const description = product.data.description?.toLowerCase();
 
         return (
             productName.includes(query) ||
             uniqueSellingPoint.includes(query) ||
-            brand.includes(query)
+            brand.includes(query) ||
+            description?.includes(query)
         );
     });
 }
@@ -38,7 +42,7 @@ if (query) {
             <h1>Products</h1>
             <SearchBar />
 
-            <div class="ProductList flex flex-wrap w-full justify-between gap-y-[1rem] ">
+            <div class="ProductList w-full flex flex-wrap gap-x-[1.2rem] gap-y-[1rem] ">
                 {
                     filteredProducts.length > 0 ? (
                         filteredProducts.map((product) => {
