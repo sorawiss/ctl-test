@@ -1,77 +1,54 @@
+# Catthailog
 
 
-## 🧞 Commands
 
-All commands are run from the root of the project, from a terminal:
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
+### Installation
 
-## 🤝 Contribution Guide
-
-### การพัฒนาใน Local Environment
-
-1. **Clone repository**
-   ```bash
-   git clone <repository-url>
-   cd catthailog
-   ```
-
-2. **ติดตั้ง dependencies**
+1. Clone the repository
+2. Install dependencies:
    ```bash
    npm install
+   # or
+   pnpm install
    ```
 
-3. **รัน development server**
-   ```bash
-   npm run dev
-   ```
-   - Server จะรันที่ `http://localhost:4321`
-   - มี hot reload เมื่อแก้ไขไฟล์
+## 🛠️ Development
 
-4. **สร้าง feature branch**
-   ```bash
-   git checkout -b feature/your-feature-name
-   ```
+### Available Scripts
 
-### การส่ง Pull Request
+- `npm run dev` - Start the development server
+- `npm run dev:tina` - Start development server with TinaCMS
+- `npm run build` - Build for production
+- `npm run preview` - Preview production build locally
+- `npm run deploy` - Build and deploy to Cloudflare Workers
+- `npm run cf-typegen` - Generate Cloudflare Workers types
 
-1. **Commit และ push การเปลี่ยนแปลง**
-   ```bash
-   git add .
-   git commit -m "feat: add new feature description"
-   git push origin feature/your-feature-name
-   ```
+## 🌐 Environment Variables
 
-2. **สร้าง Pull Request บน GitHub**
-   - ไปที่ GitHub repository
-   - กด "Compare & pull request"
-   - กรอก description ของการเปลี่ยนแปลง
+Create a `.env` file in the root directory with the following variables:
 
-3. **Preview URL**
-   - เมื่อสร้าง PR แล้ว ระบบจะสร้าง preview URL ให้อัตโนมัติ
-   - สามารถแชร์ URL นี้ให้ทีมดูได้
+```env
+# Required for TinaCMS
+TINA_PUBLIC_IS_LOCAL=true
+NEXT_PUBLIC_TINA_CLIENT_ID=your-client-id
+TINA_TOKEN=your-token
+TINA_SEARCH_TOKEN=your-search-token
 
-### การ Deploy
 
-1. **Review Process**
-   - ทีมจะ review code ใน PR
-   - ถ้าต้องแก้ไข ให้แก้ไขใน branch เดิม
+# Email Function
+AWS_ACCESS_KEY_ID=aws-access-key
+AWS_SECRET_ACCESS_KEY=aws-secret-key
+AWS_REGION=aws-region
+IAM_USER=aws-iam-user
+FROM_EMAIL=email-send-from
+ADMIN_EMAIL=send-email-to-admin-and-customer
+```
 
-2. **Merge to Production**
-   - เมื่อ approve แล้ว ให้ merge PR เข้า main branch
-   - ระบบจะ deploy อัตโนมัติไปยัง production environment
 
-### Guidelines
+## 🛠️ Built With
 
-- **Commit Message**: ใช้ conventional commits (feat:, fix:, docs:, etc.)
-- **Code Style**: ใช้ Prettier และ ESLint ที่ตั้งค่าไว้
-- **Testing**: ทดสอบใน local ก่อนส่ง PR
-- **Description**: เขียน description ที่ชัดเจนว่าทำอะไร
-
+- [Astro](https://astro.build/) - The web framework used
+- [TinaCMS](https://tina.io/) - Headless CMS
+- [Tailwind CSS](https://tailwindcss.com/) - For styling
+- [Cloudflare Workers](https://workers.cloudflare.com/) - For deployment
