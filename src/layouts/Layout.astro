@@ -20,14 +20,14 @@ import "../global.css";
 		<title>CTL</title>
 	</head>
 
-	<body class="min-h-screen bg-white">
-		<div class="index-container  ">
+	<body>
+		<div class="index-container min-h-screen bg-white px-4 md:px-0  ">
 			<Navbar />
 			<div class="max-w-5xl mx-auto">
 				<slot />
 			</div>
-			<Footer />
 		</div>
+		<Footer />
 	</body>
 </html>
 
