@@ -6,6 +6,7 @@
 		"dev": "astro dev",
 		"build": "tinacms build && astro build",
 		"build:prod": "astro build",
+		"build:cms": "tinacms build",
 		"preview": "astro build && wrangler dev",
 		"astro": "astro",
 		"deploy": "tinacms build && astro build && wrangler deploy",
