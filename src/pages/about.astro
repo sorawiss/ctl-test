@@ -1,7 +1,7 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import Hero from "../sections/home/Hero.astro";
-import AboutContent from "../components/AboutContent.astro";
+import ContentLayout from "../components/ContentLayout.astro";
 import InquriyForm from "../sections/InquriyForm.astro";
 import { getCollection } from "astro:content";
 import { marked } from "marked";
@@ -23,13 +23,13 @@ const about = await getCollection("about");
     {
         about[0] &&
             about[0].data.sections.map((section) => (
-                <AboutContent
+                <ContentLayout
                     imageSrc={section.imageSrc}
                     imageAlt={section.imageAlt}
                     align={section.align}
                 >
                     <div set:html={marked.parse(section.body)} />
-                </AboutContent>
+                </ContentLayout>
             ))
     }
     <InquriyForm />

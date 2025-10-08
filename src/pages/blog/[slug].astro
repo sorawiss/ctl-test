@@ -2,7 +2,7 @@
 import { getCollection, type CollectionEntry } from "astro:content";
 import Layout from "../../layouts/Layout.astro";
 import Hero from "../../sections/home/Hero.astro";
-import AboutContent from "../../components/AboutContent.astro";
+import ContentLayout from "../../components/ContentLayout.astro";
 import { marked } from "marked";
 
 export async function getStaticPaths() {
@@ -26,13 +26,13 @@ const { blog } = Astro.props as { blog: CollectionEntry<"blog"> };
         {
             blog.data.sections.map((section) => {
                 return (
-                    <AboutContent
+                    <ContentLayout
                         imageSrc={section.imageSrc}
                         imageAlt={section.imageAlt}
                         align={section.align}
                     >
                         <div set:html={marked.parse(section.body)} />
-                    </AboutContent>
+                    </ContentLayout>
                 );
             })
         }
