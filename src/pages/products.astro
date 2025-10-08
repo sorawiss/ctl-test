@@ -8,6 +8,8 @@ import SearchBar from "../components/SearchBar.astro";
 import { Image } from "astro:assets";
 import NotFound from "../components/NotFound.astro";
 
+const title = "Products | CaThaiLog";
+
 const query = Astro.url.searchParams.get("q")?.toLowerCase() || null;
 
 const allProducts = await getCollection("products");
@@ -30,7 +32,7 @@ if (query) {
 }
 ---
 
-<Layout>
+<Layout title={title}>
     <section class="ProductListPage">
         <Hero heroImage="/images/hero-background.webp">
            Products of <span class="text-accent">CATHAILOG</span>
