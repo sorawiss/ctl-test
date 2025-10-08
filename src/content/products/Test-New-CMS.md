@@ -19,6 +19,8 @@ image:
 description: >-
   Long-lasting Thai dessert—no refrigeration or preservatives needed. Authentic
   taste, ready anytime, anywhere
+socialMedia:
+  - 'https://www.facebook.com/maeoey'
 ---
 
 **uuuuuuu**uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu
