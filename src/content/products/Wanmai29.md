@@ -11,7 +11,6 @@ certifications: []
 awards: []
 image:
   - /products-image/rin/product-placeholder.png
-  - /images/blog-placeholder.png
 description: >-
   When it comes to freeze-dried fruits, there is a wide variety available, from
   tangy strawberries to sweet mangoes.  These snacks are convenient, retain
