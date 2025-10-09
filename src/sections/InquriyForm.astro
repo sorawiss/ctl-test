@@ -42,12 +42,15 @@ import FormTextarea from "../components/FormTextarea.astro";
                 disabled:opacity-50 disabled:cursor-not-allowed"
             >
                 <span id="submitText">Submit</span>
-                <span id="loadingText" class="hidden">Sending... 🕓</span>
-                <span id="successText" class="hidden">Sent Successfully ✅</span
-                >
-                <span id="errorText" class="hidden"
-                    >Something went wrong! 🚨</span
-                >
+                <span id="loadingText" class="hidden" aria-live="polite" aria-atomic="true">
+                    <span aria-hidden="true">🕓</span> Sending...
+                </span>
+                <span id="successText" class="hidden" role="status" aria-live="polite" aria-atomic="true">
+                    <span aria-hidden="true">✅</span> Sent Successfully
+                </span>
+                <span id="errorText" class="hidden" role="alert" aria-live="assertive" aria-atomic="true">
+                    <span aria-hidden="true">🚨</span> Something went wrong!
+                </span>
             </button>
         </div>
     </form>
