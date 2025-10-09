@@ -14,7 +14,7 @@ const productCollection = defineCollection({
         awards: z.array(z.string()).optional(),
         description: z.string().optional(),
         image: z.array(z.string()),
-        socialMedia: z.array(z.string()),
+        socialMedia: z.array(z.string()).optional(),
     })
 })
 

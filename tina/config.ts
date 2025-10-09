@@ -53,10 +53,10 @@ export default defineConfig({
             ]
           },
           { type: "string", list: true, name: "awards", label: "Awards" },
-          { type: "image", list: true, name: "image", label: "Images" },
+          { type: "image", list: true, name: "image", label: "Images", required: true },
           { type: "string", name: "description", label: "Description", required: false },
-          { type: "string", list: true, name: "socialMedia", label: "Social Media" },
-          { type: "rich-text", name: "content", label: "Content", isBody: true },
+          { type: "string", list: true, name: "socialMedia", label: "Social Media", required: false },
+          { type: "rich-text", name: "content", label: "Content", isBody: true, required: true },
         ],
       },
 
@@ -94,7 +94,7 @@ export default defineConfig({
                       { value: "right", label: "Right" },
                     ]
                   },
-                  { type: "rich-text", name: "body", label: "Body", isBody: true },
+                  { type: "rich-text", name: "body", label: "Body", isBody: true, required: true },
                 ],
               },
             ],
@@ -125,6 +125,7 @@ export default defineConfig({
                     type: "rich-text",
                     name: "body",
                     label: "Body",
+                    required: true,
                   },
                   {
                     type: "image",
