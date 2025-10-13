@@ -7,7 +7,7 @@ const blogs = await getCollection("blog");
 
 <section class="ProductsSection py-16">
     <div
-        class="flex flex-wrap justify-between border-b-2 border-accent pb-[3rem]"
+        class="px-4 grid grid-cols-1 md:grid-cols-3 justify-items-center gap-16  border-b-2 border-accent pb-[3rem]"
     >
         {blogs.slice(0, 3).map((blog) => <BlogCard blog={blog} />)}
     </div>

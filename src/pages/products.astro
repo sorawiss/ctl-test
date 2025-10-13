@@ -44,7 +44,7 @@ if (query) {
             <h1>Products</h1>
             <SearchBar />
 
-            <div class="ProductList w-full flex flex-wrap gap-x-[1.2rem] gap-y-[1rem] ">
+            <div class="ProductList w-full grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 justify-items-center gap-x-[1.2rem] gap-y-[1rem] ">
                 {
                     filteredProducts.length > 0 ? (
                         filteredProducts.map((product) => {
