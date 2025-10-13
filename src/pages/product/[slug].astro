@@ -14,10 +14,11 @@ export async function getStaticPaths() {
 }
 
 const { product } = Astro.props as { product: CollectionEntry<"products"> };
+const title = `${product.data.productName} | CaThaiLog`;
 ---
 
 <!-- UI -->
-<Layout>
+<Layout title={title}>
         <div
             class="TopSection grid grid-cols-1 px-4 sm:px-0 sm:grid-cols-2 gap-12 w-[full] border-b-1 border-accent py-[3rem]   "
         >

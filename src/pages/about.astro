@@ -7,9 +7,10 @@ import { getCollection } from "astro:content";
 import { marked } from "marked";
 
 const about = await getCollection("about");
+const title = "About | CaThaiLog";
 ---
 
-<Layout>
+<Layout title={title}>
     <Hero heroImage="/images/hero-background.webp">
         About <span class="text-accent">CATHAILOG</span>
     </Hero>

@@ -14,9 +14,10 @@ export async function getStaticPaths() {
 }
 
 const { blog } = Astro.props as { blog: CollectionEntry<"blog"> };
+const title = `${blog.data.title} | CaThaiLog`;
 ---
 
-<Layout>
+<Layout title={title}>
     <Hero heroImage={blog.data.heroImage}>
         <span class="text-accent">CATHAILOG</span> Interview
     </Hero>
