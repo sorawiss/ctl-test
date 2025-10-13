@@ -10,7 +10,6 @@ certifications:
 awards: []
 image:
   - /products-image/rin/product-placeholder.png
-  - /IMG_0700-min.JPG
 description: >-
   Korat Stir-Fried Noodles with Riceberry and Sinlek Rice Blend, served with
   ready-to-use sauce.  Chewy noodles, delicious and healthy.
